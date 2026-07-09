@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan Fernando Menéndez Guerra - CV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            green: '#CCFF00',
+                            purple: '#A800FF',
+                            black: '#0A0A0A',
+                            dark: '#111111'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Neo-brutalist specific styles */
+        body {
+            background-color: #0A0A0A;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        
+        ::selection {
+            background-color: #CCFF00;
+            color: #000;
+        }
+
+        .brutal-border {
+            border: 3px solid #CCFF00;
+        }
+        
+        .brutal-border-purple {
+            border: 3px solid #A800FF;
+        }
+
+        .brutal-shadow-green {
+            box-shadow: 6px 6px 0px 0px #CCFF00;
+            transition: all 0.2s ease;
+        }
+        
+        .brutal-shadow-green:hover {
+            box-shadow: 2px 2px 0px 0px #CCFF00;
+            transform: translate(4px, 4px);
+        }
+
+        .brutal-shadow-purple {
+            box-shadow: 6px 6px 0px 0px #A800FF;
+            transition: all 0.2s ease;
+        }
+
+        .brutal-shadow-purple:hover {
+            box-shadow: 2px 2px 0px 0px #A800FF;
+            transform: translate(4px, 4px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+            border-left: 2px solid #333;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A800FF;
+            border: 2px solid #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #CCFF00;
+        }
+    </style>
+</head>
+<body class="font-mono antialiased min-h-screen p-4 md:p-8 lg:p-12">
+
+    <main class="max-w-6xl mx-auto space-y-8 md:space-y-12 relative">
+        
+        <!-- HEADER -->
+        <header class="brutal-border bg-neon-dark p-6 md:p-10 brutal-shadow-green relative overflow-hidden">
+            
+            <!-- Language Toggle Button -->
+            <div class="absolute top-4 right-4 z-20 flex brutal-border-purple border-2 bg-black shadow-[4px_4px_0_0_#A800FF] cursor-pointer">
+                <button id="btn-en" class="px-3 py-1.5 font-bold text-xs md:text-sm bg-neon-green text-black uppercase" onclick="setLang('en')">EN</button>
+                <button id="btn-es" class="px-3 py-1.5 font-bold text-xs md:text-sm bg-black text-gray-400 hover:text-white transition-colors border-l-2 border-[#A800FF] uppercase" onclick="setLang('es')">ES</button>
+            </div>
+
+            <!-- Decorative background element -->
+            <div class="absolute -right-10 -top-10 text-neon-green opacity-10 font-display text-[150px] font-bold leading-none select-none pointer-events-none">
+                CV
+            </div>
+            
+            <div class="relative z-10 flex flex-col gap-4 mt-8 md:mt-0">
+                <div data-i18n="role" class="inline-block bg-neon-purple text-white px-3 py-1 font-bold text-sm uppercase tracking-wider w-fit brutal-border-purple border-2">
+                    Computer Science Student & Data Enthusiast
+                </div>
+                
+                <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-neon-green uppercase tracking-tighter leading-none">
+                    Juan Fernando<br />Menéndez Guerra
+                </h1>
+                
+                <!-- Contact Info Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t-2 border-dashed border-gray-700">
+                    <a href="#" class="flex items-center gap-2 text-gray-300 hover:text-neon-green hover:underline transition-colors group">
+                        <span class="bg-gray-800 p-2 text-neon-green group-hover:bg-neon-green group-hover:text-black">📍</span>
+                        <span data-i18n="location" class="text-sm truncate">Guatemala City, Guatemala</span>
+                    </a>
+                    <a href="mailto:menendezguerrajuan@gmail.com" class="flex items-center gap-2 text-gray-300 hover:text-neon-green hover:underline transition-colors group">
+                        <span class="bg-gray-800 p-2 text-neon-green group-hover:bg-neon-green group-hover:text-black">📧</span>
+                        <span class="text-sm truncate">menendezguerrajuan@gmail.com</span>
+                    </a>
+                    <a href="tel:+50259200749" class="flex items-center gap-2 text-gray-300 hover:text-neon-green hover:underline transition-colors group">
+                        <span class="bg-gray-800 p-2 text-neon-green group-hover:bg-neon-green group-hover:text-black">📱</span>
+                        <span class="text-sm truncate">+502-592-00749</span>
+                    </a>
+                    <div class="flex gap-4">
+                        <a href="https://www.linkedin.com/in/menendezguerra" target="_blank" class="flex-1 text-center bg-gray-800 p-2 text-sm text-white hover:bg-[#0077b5] hover:text-white transition-colors brutal-border border-2">
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/MEN-GUE" target="_blank" class="flex-1 text-center bg-gray-800 p-2 text-sm text-white hover:bg-white hover:text-black transition-colors brutal-border border-2">
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PROFESSIONAL SUMMARY -->
+        <section class="brutal-border-purple bg-neon-dark p-6 md:p-8 brutal-shadow-purple">
+            <h2 class="font-display text-2xl md:text-3xl font-bold text-neon-purple uppercase mb-4 flex items-center gap-4">
+                <span class="w-8 h-8 bg-neon-purple text-black flex items-center justify-center text-lg">/</span>
+                <span data-i18n="prof_summary_title">Professional Summary</span>
+            </h2>
+            <p data-i18n="prof_summary_text" class="text-gray-300 text-sm md:text-base leading-relaxed md:leading-loose">
+                Disciplined and highly motivated 3rd-year Computer Science student with a strong focus on <strong class="text-neon-green">Data Science and Process Analytics</strong>. Equipped with hands-on academic experience in massive data manipulation, statistical analysis, and machine learning using Python (Pandas, Scikit-learn) and R. Strong problem-solving mindset, backed by participation in international robotics competitions and complex data mining research. Eager to bring my analytical skills, continuous learning attitude, and proficiency in databases to the Process and Data Analytics, helping to optimize tools, monitor processes, and drive data-backed decisions for the business units.
+            </p>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
+            
+            <!-- LEFT COLUMN (Projects & Achievements) -->
+            <div class="lg:col-span-2 space-y-8 md:space-y-12">
+                
+                <!-- PROJECTS -->
+                <section>
+                    <div class="flex items-center gap-4 mb-6 border-b-2 border-neon-green pb-2">
+                        <h2 data-i18n="projects_title" class="font-display text-3xl font-bold text-neon-green uppercase">Projects</h2>
+                        <span data-i18n="academic_tag" class="text-xs border border-neon-green px-2 py-1 text-neon-green">ACADEMIC</span>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Project 1 -->
+                        <div class="bg-[#151515] p-6 border-2 border-gray-700 hover:border-neon-green transition-colors relative group">
+                            <div data-i18n="research_tag" class="absolute -left-3 -top-3 bg-neon-green text-black font-bold px-2 py-1 text-xs border-2 border-black group-hover:scale-110 transition-transform">
+                                RESEARCH
+                            </div>
+                            <h3 data-i18n="proj1_title" class="font-display text-xl font-bold text-white mb-2 mt-2 group-hover:text-neon-green transition-colors">Large-Scale Data Mining & Risk Prediction Model</h3>
+                            <a href="https://drive.google.com/file/d/1CDMlpL3u_mKpDtKJxpyqhNIWFy3RRQ66/view?usp=drive_link" data-i18n="proj1_link" class="inline-block text-xs font-bold text-neon-purple underline hover:text-white mb-4">View Research Paper ↗</a>
+                            
+                            <ul class="list-none space-y-3 text-sm text-gray-400">
+                                <li class="pl-4 border-l-2 border-neon-purple relative">
+                                    <span class="absolute -left-1.5 top-1.5 w-2 h-2 bg-neon-purple"></span>
+                                    <span data-i18n="proj1_bullet1">Processed, cleaned, and performed feature engineering on a massive government dataset (515,000+ records, 125 variables) using <span class="text-gray-200 font-bold">Python (Pandas)</span> to identify hidden patterns.</span>
+                                </li>
+                                <li class="pl-4 border-l-2 border-neon-purple relative">
+                                    <span class="absolute -left-1.5 top-1.5 w-2 h-2 bg-neon-purple"></span>
+                                    <span data-i18n="proj1_bullet2">Implemented unsupervised machine learning (<span class="text-gray-200 font-bold">K-Means clustering</span>) to segment the population into three distinct profiles based on demographic and socioeconomic variables.</span>
+                                </li>
+                                <li class="pl-4 border-l-2 border-neon-purple relative">
+                                    <span class="absolute -left-1.5 top-1.5 w-2 h-2 bg-neon-purple"></span>
+                                    <span data-i18n="proj1_bullet3">Developed, tuned, and compared multiple supervised classification models (including LightGBM, Random Forest, and CART) to predict physical risk scenarios, successfully optimizing the decision threshold to achieve an <span class="text-neon-green font-bold">85.2% sensitivity rate</span>.</span>
+                                </li>
+                                <li class="pl-4 border-l-2 border-neon-purple relative">
+                                    <span class="absolute -left-1.5 top-1.5 w-2 h-2 bg-neon-purple"></span>
+                                    <span data-i18n="proj1_bullet4">Co-authored a comprehensive research paper detailing the methodology and translating complex data findings into actionable insights for resource prioritization and decision-making.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="bg-[#151515] p-6 border-2 border-gray-700 hover:border-neon-purple transition-colors relative group">
+                            <div data-i18n="bi_tag" class="absolute -left-3 -top-3 bg-neon-purple text-white font-bold px-2 py-1 text-xs border-2 border-black group-hover:scale-110 transition-transform">
+                                BI & DATABASES
+                            </div>
+                            <h3 data-i18n="proj2_title" class="font-display text-xl font-bold text-white mb-2 mt-2 group-hover:text-neon-purple transition-colors">Database Integration, BI Reporting & Neural Networks</h3>
+                            <a href="https://drive.google.com/file/d/14Kn7du9OMXKHt8sF9XST9wLzwGYY-6oS/view?usp=drive_link" data-i18n="proj2_link" class="inline-block text-xs font-bold text-neon-green underline hover:text-white mb-4">View Lab Notebook ↗</a>
+                            
+                            <ul class="list-none space-y-3 text-sm text-gray-400">
+                                <li class="pl-4 border-l-2 border-neon-green relative">
+                                    <span class="absolute -left-1.5 top-1.5 w-2 h-2 bg-neon-green"></span>
+                                    <span data-i18n="proj2_bullet1">Interacted with relational databases using <span class="text-gray-200 font-bold">SQL</span> to extract, query, and structure data prior to analysis, ensuring data integrity and optimizing the analytical pipeline.</span>
+                                </li>
+                                <li class="pl-4 border-l-2 border-neon-green relative">
+                                    <span class="absolute -left-1.5 top-1.5 w-2 h-2 bg-neon-green"></span>
+                                    <span data-i18n="proj2_bullet2">Utilized <span class="text-gray-200 font-bold">R and Python</span> to conduct exploratory data analysis, build statistical reports and visualizations, and train Artificial Neural Networks (ANN).</span>
+                                </li>
+                                <li class="pl-4 border-l-2 border-neon-green relative">
+                                    <span class="absolute -left-1.5 top-1.5 w-2 h-2 bg-neon-green"></span>
+                                    <span data-i18n="proj2_bullet3">Effectively communicated findings through reports and visual data, aligning with business intelligence practices to drive operational improvements.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ACHIEVEMENTS -->
+                <section>
+                    <div class="flex items-center gap-4 mb-6 border-b-2 border-white pb-2">
+                        <h2 data-i18n="achievements_title" class="font-display text-3xl font-bold text-white uppercase">Achievements</h2>
+                    </div>
+                    <div class="bg-[#111] border-l-4 border-neon-green p-5">
+                        <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
+                            <h3 data-i18n="achiev_title" class="font-display font-bold text-lg text-neon-green">Robotics Competitor</h3>
+                            <span data-i18n="achiev_date" class="bg-gray-800 text-xs px-2 py-1 font-bold">Lego Open Uruguay (2019)</span>
+                        </div>
+                        <p data-i18n="achiev_desc1" class="text-sm text-gray-400 mb-2">Proudly represented Guatemala in an international robotics competition.</p>
+                        <p data-i18n="achiev_desc2" class="text-sm text-gray-400">Collaborated in a high-performance team environment, focusing on logic, mechanical design, and real-time problem solving under pressure.</p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="space-y-8 md:space-y-12">
+                
+                <!-- SKILLS -->
+                <section>
+                    <div data-i18n="skills_title" class="bg-neon-green text-black font-display font-bold text-2xl uppercase p-3 mb-6 brutal-shadow-purple border-2 border-black">
+                        Technical Skills
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <!-- Skill Category -->
+                        <div>
+                            <h4 data-i18n="skills_data" class="text-white font-bold mb-3 text-sm uppercase tracking-widest border-b border-gray-700 pb-1">Data & Analytics</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-[#111] border border-neon-purple text-gray-300 text-xs px-3 py-1.5 hover:bg-neon-purple hover:text-white cursor-crosshair">Python (Pandas, LightGBM, Scikit-learn)</span>
+                                <span class="bg-[#111] border border-neon-purple text-gray-300 text-xs px-3 py-1.5 hover:bg-neon-purple hover:text-white cursor-crosshair">R</span>
+                                <span class="bg-[#111] border border-neon-purple text-gray-300 text-xs px-3 py-1.5 hover:bg-neon-purple hover:text-white cursor-crosshair">Data Mining</span>
+                                <span class="bg-[#111] border border-neon-purple text-gray-300 text-xs px-3 py-1.5 hover:bg-neon-purple hover:text-white cursor-crosshair">K-Means Clustering</span>
+                                <span class="bg-[#111] border border-neon-purple text-gray-300 text-xs px-3 py-1.5 hover:bg-neon-purple hover:text-white cursor-crosshair">Predictive Modeling</span>
+                                <span class="bg-[#111] border border-neon-purple text-gray-300 text-xs px-3 py-1.5 hover:bg-neon-purple hover:text-white cursor-crosshair">Artificial Neural Networks</span>
+                                <span class="bg-[#111] border border-neon-purple text-gray-300 text-xs px-3 py-1.5 hover:bg-neon-purple hover:text-white cursor-crosshair">Data Visualization</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Category -->
+                        <div>
+                            <h4 data-i18n="skills_db" class="text-white font-bold mb-3 text-sm uppercase tracking-widest border-b border-gray-700 pb-1">Databases</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span data-i18n="skills_db_sql" class="bg-neon-purple text-white border border-neon-purple font-bold text-xs px-3 py-1.5 shadow-[2px_2px_0_0_#CCFF00]">Basic SQL</span>
+                                <span data-i18n="skills_db_rel" class="bg-[#111] border border-gray-600 text-gray-300 text-xs px-3 py-1.5">Relational DBs</span>
+                                <span data-i18n="skills_db_nosql" class="bg-[#111] border border-gray-600 text-gray-300 text-xs px-3 py-1.5">NoSQL DBs</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Category -->
+                        <div>
+                            <h4 data-i18n="skills_tools" class="text-white font-bold mb-3 text-sm uppercase tracking-widest border-b border-gray-700 pb-1">Tools & Software</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span data-i18n="skills_tools_office" class="bg-[#111] border border-gray-600 text-gray-300 text-xs px-3 py-1.5">Microsoft Office Suite (Adv. Excel)</span>
+                                <span class="bg-[#111] border border-gray-600 text-gray-300 text-xs px-3 py-1.5">Anaconda</span>
+                                <span class="bg-[#111] border border-gray-600 text-gray-300 text-xs px-3 py-1.5">Git/GitHub</span>
+                                <span class="bg-[#111] border border-gray-600 text-gray-300 text-xs px-3 py-1.5">Java</span>
+                                <span class="bg-[#111] border border-gray-600 text-gray-300 text-xs px-3 py-1.5">Unity</span>
+                                <span class="bg-[#111] border border-gray-600 text-gray-300 text-xs px-3 py-1.5">Blender</span>
+                                <span class="bg-[#111] border border-gray-600 text-gray-300 text-xs px-3 py-1.5">GIMP</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Category -->
+                        <div>
+                            <h4 data-i18n="skills_lang" class="text-white font-bold mb-3 text-sm uppercase tracking-widest border-b border-gray-700 pb-1">Languages</h4>
+                            <ul class="space-y-2">
+                                <li class="flex justify-between items-center text-sm">
+                                    <span data-i18n="lang_es" class="text-gray-300">Spanish</span>
+                                    <span data-i18n="lang_es_lvl" class="bg-gray-800 text-white text-xs px-2 py-0.5 font-bold">Native</span>
+                                </li>
+                                <li class="flex justify-between items-center text-sm">
+                                    <span data-i18n="lang_en" class="text-gray-300">English</span>
+                                    <span data-i18n="lang_en_lvl" class="bg-gray-800 text-neon-green text-xs px-2 py-0.5 font-bold">TOEFL B2 Level</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- EDUCATION -->
+                <section>
+                    <div data-i18n="edu_title" class="bg-neon-purple text-white font-display font-bold text-2xl uppercase p-3 mb-6 brutal-shadow-green border-2 border-black">
+                        Education
+                    </div>
+                    
+                    <div class="space-y-6 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-700 before:to-transparent">
+                        
+                        <!-- Ed Item 1 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="w-full bg-[#111] border border-gray-700 p-4 relative z-10 group-hover:border-neon-purple transition-colors">
+                                <div data-i18n="edu1_date" class="text-neon-purple font-bold text-xs mb-1">Expected 2027 (3rd Year)</div>
+                                <h3 data-i18n="edu1_deg" class="text-white font-bold text-sm mb-1 uppercase">Bachelor's Degree in Computer Science</h3>
+                                <p class="text-gray-400 text-xs mb-3">Universidad del Valle de Guatemala</p>
+                                <div class="text-xs text-gray-500 border-t border-gray-800 pt-2">
+                                    <strong data-i18n="edu1_rel_label" class="text-gray-300">Relevant:</strong> <span data-i18n="edu1_rel_val">Database Management (SQL), Data Analysis with R, Machine Learning & Data Mining, Programming Fundamentals.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ed Item 2 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="w-full bg-[#111] border border-gray-700 p-4 relative z-10 group-hover:border-neon-green transition-colors">
+                                <div class="text-neon-green font-bold text-xs mb-1">2017 - 2021</div>
+                                <h3 data-i18n="edu2_deg" class="text-white font-bold text-sm mb-1 uppercase">Bachelor of Science and Letters</h3>
+                                <p class="text-gray-400 text-xs">Colegio Americano del Sur</p>
+                            </div>
+                        </div>
+
+                        <!-- Ed Item 3 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                            <div class="w-full bg-[#111] border border-gray-700 p-4 relative z-10 hover:bg-gray-900 transition-colors">
+                                <div class="text-gray-300 font-bold text-xs mb-1">2021</div>
+                                <h3 data-i18n="edu3_deg" class="text-white font-bold text-sm mb-1 uppercase">Certificate in Web Page Design</h3>
+                                <p class="text-gray-400 text-xs">Intecap</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+        
+        <footer class="mt-12 border-t-2 border-gray-800 pt-6 pb-12 text-center">
+            <p data-i18n="footer_sys" class="text-gray-600 text-xs font-mono uppercase tracking-widest">
+                2026
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        const translations = {
+            en: {
+                role: "Computer Science Student & Data Enthusiast",
+                location: "Guatemala City, Guatemala",
+                prof_summary_title: "Professional Summary",
+                prof_summary_text: "Disciplined and highly motivated 3rd-year Computer Science student with a strong focus on <strong class='text-neon-green'>Data Science and Process Analytics</strong>. Equipped with hands-on academic experience in massive data manipulation, statistical analysis, and machine learning using Python (Pandas, Scikit-learn) and R. Strong problem-solving mindset, backed by participation in international robotics competitions and complex data mining research. Eager to bring my analytical skills, continuous learning attitude, and proficiency in databases to the Process and Data Analytics, helping to optimize tools, monitor processes, and drive data-backed decisions for the business units.",
+                projects_title: "Projects",
+                academic_tag: "ACADEMIC",
+                research_tag: "RESEARCH",
+                proj1_title: "Large-Scale Data Mining & Risk Prediction Model",
+                proj1_link: "View Research Paper ↗",
+                proj1_bullet1: "Processed, cleaned, and performed feature engineering on a massive government dataset (515,000+ records, 125 variables) using <span class='text-gray-200 font-bold'>Python (Pandas)</span> to identify hidden patterns.",
+                proj1_bullet2: "Implemented unsupervised machine learning (<span class='text-gray-200 font-bold'>K-Means clustering</span>) to segment the population into three distinct profiles based on demographic and socioeconomic variables.",
+                proj1_bullet3: "Developed, tuned, and compared multiple supervised classification models (including LightGBM, Random Forest, and CART) to predict physical risk scenarios, successfully optimizing the decision threshold to achieve an <span class='text-neon-green font-bold'>85.2% sensitivity rate</span>.",
+                proj1_bullet4: "Co-authored a comprehensive research paper detailing the methodology and translating complex data findings into actionable insights for resource prioritization and decision-making.",
+                bi_tag: "BI & DATABASES",
+                proj2_title: "Database Integration, BI Reporting & Neural Networks",
+                proj2_link: "View Lab Notebook ↗",
+                proj2_bullet1: "Interacted with relational databases using <span class='text-gray-200 font-bold'>SQL</span> to extract, query, and structure data prior to analysis, ensuring data integrity and optimizing the analytical pipeline.",
+                proj2_bullet2: "Utilized <span class='text-gray-200 font-bold'>R and Python</span> to conduct exploratory data analysis, build statistical reports and visualizations, and train Artificial Neural Networks (ANN).",
+                proj2_bullet3: "Effectively communicated findings through reports and visual data, aligning with business intelligence practices to drive operational improvements.",
+                achievements_title: "Achievements",
+                achiev_title: "Robotics Competitor",
+                achiev_date: "Lego Open Uruguay (2019)",
+                achiev_desc1: "Proudly represented Guatemala in an international robotics competition.",
+                achiev_desc2: "Collaborated in a high-performance team environment, focusing on logic, mechanical design, and real-time problem solving under pressure.",
+                skills_title: "Technical Skills",
+                skills_data: "Data & Analytics",
+                skills_db: "Databases",
+                skills_db_sql: "Basic SQL",
+                skills_db_rel: "Relational DBs",
+                skills_db_nosql: "NoSQL DBs",
+                skills_tools: "Tools & Software",
+                skills_tools_office: "Microsoft Office Suite (Adv. Excel)",
+                skills_lang: "Languages",
+                lang_es: "Spanish",
+                lang_es_lvl: "Native",
+                lang_en: "English",
+                lang_en_lvl: "TOEFL B2 Level",
+                edu_title: "Education",
+                edu1_date: "Expected 2027 (3rd Year)",
+                edu1_deg: "Bachelor's Degree in Computer Science",
+                edu1_rel_label: "Relevant:",
+                edu1_rel_val: "Database Management (SQL), Data Analysis with R, Machine Learning & Data Mining, Programming Fundamentals.",
+                edu2_deg: "Bachelor of Science and Letters",
+                edu3_deg: "Certificate in Web Page Design",
+                footer_sys: "2026"
+            },
+            es: {
+                role: "Estudiante de Ingeniería en Sistemas y Entusiasta de los Datos",
+                location: "Ciudad de Guatemala, Guatemala",
+                prof_summary_title: "Resumen Profesional",
+                prof_summary_text: "Estudiante de 3er año de Ingeniería en Sistemas, disciplinado y altamente motivado, con un fuerte enfoque en <strong class='text-neon-green'>Ciencia de Datos y Análisis de Procesos</strong>. Equipado con experiencia académica práctica en manipulación masiva de datos, análisis estadístico y machine learning usando Python (Pandas, Scikit-learn) y R. Fuerte mentalidad de resolución de problemas, respaldada por la participación en competencias internacionales de robótica e investigaciones complejas de minería de datos. Ansioso por aportar mis habilidades analíticas, actitud de aprendizaje continuo y dominio de bases de datos al Análisis de Procesos y Datos, ayudando a optimizar herramientas, monitorear procesos e impulsar decisiones basadas en datos para las unidades de negocio.",
+                projects_title: "Proyectos",
+                academic_tag: "ACADÉMICO",
+                research_tag: "INVESTIGACIÓN",
+                proj1_title: "Minería de Datos a Gran Escala y Modelo de Predicción de Riesgos",
+                proj1_link: "Ver Artículo de Investigación ↗",
+                proj1_bullet1: "Procesamiento, limpieza e ingeniería de características en un conjunto de datos gubernamental masivo (más de 515,000 registros, 125 variables) usando <span class='text-gray-200 font-bold'>Python (Pandas)</span> para identificar patrones ocultos.",
+                proj1_bullet2: "Implementación de machine learning no supervisado (<span class='text-gray-200 font-bold'>Clustering K-Means</span>) para segmentar a la población en tres perfiles distintos basados en variables demográficas y socioeconómicas.",
+                proj1_bullet3: "Desarrollo, ajuste y comparación de múltiples modelos de clasificación supervisada (incluyendo LightGBM, Random Forest y CART) para predecir escenarios de riesgo físico, optimizando exitosamente el umbral de decisión para lograr una <span class='text-neon-green font-bold'>tasa de sensibilidad del 85.2%</span>.",
+                proj1_bullet4: "Coautor de un artículo de investigación exhaustivo detallando la metodología y traduciendo hallazgos de datos complejos en información procesable para la priorización de recursos y toma de decisiones.",
+                bi_tag: "BI Y BASES DE DATOS",
+                proj2_title: "Integración de Bases de Datos, Reportes BI y Redes Neuronales",
+                proj2_link: "Ver Cuaderno de Laboratorio ↗",
+                proj2_bullet1: "Interacción con bases de datos relacionales mediante <span class='text-gray-200 font-bold'>SQL</span> para extraer, consultar y estructurar datos antes del análisis, asegurando la integridad de los datos y optimizando el flujo de trabajo analítico.",
+                proj2_bullet2: "Uso de <span class='text-gray-200 font-bold'>R y Python</span> para realizar análisis exploratorio de datos, construir reportes y visualizaciones estadísticas, y entrenar Redes Neuronales Artificiales (ANN).",
+                proj2_bullet3: "Comunicación efectiva de hallazgos mediante reportes y datos visuales, alineándose con prácticas de inteligencia de negocios para impulsar mejoras operativas.",
+                achievements_title: "Logros y Extracurriculares",
+                achiev_title: "Competidor de Robótica",
+                achiev_date: "Lego Open Uruguay (2019)",
+                achiev_desc1: "Representé a Guatemala con orgullo en una competencia internacional de robótica.",
+                achiev_desc2: "Colaboré en un entorno de equipo de alto rendimiento, enfocándome en lógica, diseño mecánico y resolución de problemas en tiempo real bajo presión.",
+                skills_title: "Habilidades Técnicas",
+                skills_data: "Datos y Analítica",
+                skills_db: "Bases de Datos",
+                skills_db_sql: "SQL Básico",
+                skills_db_rel: "BD Relacionales",
+                skills_db_nosql: "BD NoSQL",
+                skills_tools: "Herramientas y Software",
+                skills_tools_office: "Microsoft Office Suite (Excel Avanzado)",
+                skills_lang: "Idiomas",
+                lang_es: "Español",
+                lang_es_lvl: "Nativo",
+                lang_en: "Inglés",
+                lang_en_lvl: "Nivel B2 (TOEFL)",
+                edu_title: "Educación",
+                edu1_date: "Proximamene 2027 (3er Año)",
+                edu1_deg: "Licenciatura en Ciencias de la Computación (Ingeniería en Sistemas)",
+                edu1_rel_label: "Relevante:",
+                edu1_rel_val: "Gestión de Bases de Datos (SQL), Análisis de Datos con R, Machine Learning y Minería de Datos, Fundamentos de Programación.",
+                edu2_deg: "Bachillerato en Ciencias y Letras",
+                edu3_deg: "Certificado en Diseño de Páginas Web",
+                footer_sys: "2026"
+            }
+        };
+
+        function setLang(lang) {
+            // Traverse all elements with the 'data-i18n' attribute
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Handle UI changes on the language buttons
+            const btnEn = document.getElementById('btn-en');
+            const btnEs = document.getElementById('btn-es');
+
+            if (lang === 'en') {
+                // Active EN
+                btnEn.className = "px-3 py-1.5 font-bold text-xs md:text-sm bg-neon-green text-black uppercase";
+                // Inactive ES
+                btnEs.className = "px-3 py-1.5 font-bold text-xs md:text-sm bg-black text-gray-400 hover:text-white transition-colors border-l-2 border-[#A800FF] uppercase";
+            } else {
+                // Active ES
+                btnEs.className = "px-3 py-1.5 font-bold text-xs md:text-sm bg-neon-green text-black border-l-2 border-[#A800FF] uppercase";
+                // Inactive EN
+                btnEn.className = "px-3 py-1.5 font-bold text-xs md:text-sm bg-black text-gray-400 hover:text-white transition-colors uppercase";
+            }
+        }
+    </script>
+</body>
+</html>
